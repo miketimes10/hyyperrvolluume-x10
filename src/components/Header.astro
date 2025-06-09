@@ -4,19 +4,43 @@ import CartIcon from "./CartIcon.svelte";
 ---
 
 <header class="sticky top-0 z-40">
-  <div class="border-b bg-white/70 py-3 backdrop-blur-2xl">
-    <nav class="container grid grid-cols-3 items-center">
+  <div class="bg-black h-[100px] py-[32px] justify-center items-center gap-[24px] shrink-0">
+    <nav class="container grid grid-cols-2 items-center">
       <a href="/">
         <span class="sr-only">Logo</span>
         <Logo />
       </a>
-      <h1
-        class="flex justify-center text-sm font-semibold text-gray-900 sm:text-xl"
-      >
-        Astro 🧑‍🚀 Shopify
-      </h1>
-      <div class="justify-self-end">
-        <CartIcon client:load />
+      <div class="justify-self-end flex flex-row gap-6 items-center pl-6 py-1">
+        <ul class="flex flex-row gap-6 items-center">
+          <li class="text-white text-sm">
+            <a href="/#">
+              Poke Breaks
+            </a>
+          </li>
+          <li class="text-white text-sm">
+            <a href="/#">
+              Sports Breaks
+            </a>
+          </li>
+          <li class="text-white text-sm">
+            <a href="/#"></a>
+              About Us
+            </a>
+          </li>
+          <li class="text-white text-sm">
+            <a href="/#">
+              Shop
+            </a>
+          </li>
+        </ul>
+        <div class="flex flex-row gap-6 items-center pl-6 py-1 border-l-2 border-white">
+          <a href="/profile">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 16 18" fill="none">
+              <path d="M4.03125 7.74512C4.18428 7.74517 4.3327 7.80807 4.61816 7.99414C4.79679 8.11051 5.00287 8.24324 5.23047 8.38867C5.42673 8.51387 5.69304 8.63122 6.02148 8.7373C6.34253 8.84106 6.66787 8.89452 6.98926 8.89453C7.3107 8.89453 7.63628 8.84109 7.95703 8.7373C8.28582 8.6311 8.55253 8.51387 8.74902 8.38867C8.97856 8.24201 9.18449 8.1098 9.36035 7.99512C9.64613 7.80906 9.79426 7.74618 9.94727 7.74609C10.3372 7.74609 10.7023 7.81129 11.0312 7.94141C11.3612 8.0722 11.6468 8.25162 11.8799 8.47461C12.1028 8.68779 12.3006 8.94761 12.4697 9.24512C12.6327 9.53176 12.7654 9.8309 12.8623 10.1338C12.956 10.4266 13.0339 10.7471 13.0947 11.0859C13.155 11.4226 13.1965 11.7419 13.2168 12.0342C13.2368 12.3197 13.247 12.6178 13.2471 12.9199C13.2471 13.7033 12.9978 14.3375 12.5068 14.8047C12.022 15.266 11.3805 15.5 10.6006 15.5H3.37793C2.59811 15.4999 1.95635 15.2659 1.47168 14.8047C0.981005 14.3372 0.732422 13.7028 0.732422 12.9199C0.73243 12.6192 0.742791 12.3211 0.762695 12.0342C0.78296 11.7413 0.823504 11.422 0.883789 11.0859C0.944651 10.7469 1.02352 10.4267 1.11719 10.1338C1.2142 9.83073 1.34601 9.53171 1.50879 9.24512C1.6777 8.94769 1.87679 8.68793 2.09961 8.47461C2.33288 8.25152 2.61862 8.07191 2.94824 7.94141C3.27691 7.81129 3.64142 7.74512 4.03125 7.74512ZM6.89453 0.5C7.88707 0.5 8.74679 0.85639 9.44922 1.55859C10.1515 2.26105 10.5077 3.12006 10.5078 4.1123C10.5078 5.10507 10.1515 5.96467 9.44922 6.66699C8.74692 7.36934 7.88712 7.72559 6.89453 7.72559C5.90231 7.72547 5.04314 7.36908 4.34082 6.66699C3.63841 5.96468 3.28223 5.10505 3.28223 4.1123C3.28231 3.11992 3.63859 2.26083 4.34082 1.55859C5.04302 0.85639 5.90197 0.500116 6.89453 0.5Z" fill="white"/>
+            </svg>
+          </a>
+          <CartIcon client:load />
+        </div>
       </div>
     </nav>
   </div>
