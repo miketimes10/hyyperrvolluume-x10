@@ -31,7 +31,16 @@
 
 @layer components {
   .container {
-    @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+    @apply mx-auto px-4 sm:px-6 lg:px-8 w-full;
+    max-width: 1899px;
+  }
+
+  .font-lexend-mega {
+    font-family: "Lexend Mega", sans-serif;
+  }
+
+  .font-roboto {
+    font-family: "Roboto", sans-serif;
   }
 
   .button {
