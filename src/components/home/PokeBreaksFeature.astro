@@ -3,8 +3,8 @@
 ---
 <section class="bg-black pt-40 pb-20">
     <img src="/images/pokebreaks/pb-spread-bg.png" alt="Poke Breaks Feature" class="w-full h-full object-cover" />
-    <div class="container flex flex-col items-center justify-center mx-auto mt-[-12rem] px-4 py-12">
-        <div class="relative flex flex-col items-center justify-center"></div>
+    <div class="container flex flex-col items-center justify-center mx-auto mt-[-12rem] py-12">
+        <div class="relative flex flex-col items-center justify-center w-full">
             <span class="text-white text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">THE</span>
             <img src="/images/pokebreaks/pb-logo.png" alt="Poke Breaks Logo" class="w-full  max-w-[700px] object-cover" />
             <span class="text-white text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">Card Game</span>
@@ -13,9 +13,28 @@
                 <span class="text-white text-center font-lexend-mega text-[20px] font-bold leading-[20px]">TO PLAY?</span>
             </div>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Feature cards will go here -->
-        </div>
+        <div class="w-full flex flex-row justify-center gap-8 mt-16 mb-12">
+            {Array(3).fill(0).map((_, i) => (
+              <div class="flex px-[20px] pt-[20px] pb-[32px] flex-col items-start gap-[24px] flex-[1_0_0] rounded-t-[24px] border-[3px] border-[#FFD700] bg-[#181818] mt-32">
+                <img src="/images/pokebreaks/pb-chilling-reign.png" alt="Chilling Reign Pack" class="object-contain -mt-20 mb-12 z-10" />
+                <div class=""">
+                  <span class="flex h-[41px] p-[20px] flex-col justify-center items-center gap-[10px] bg-[#7E1AFF] text-white font-lexend-mega text-[16px] font-extrabold leading-[normal] tracking-[-2.4px] uppercase"
+">NEW ARRIVED!</span>
+                </div>
+                <div class=" flex flex-col items-start w-full">
+                  <span class="text-white font-lexend-mega text-[28px] font-extrabold leading-[normal] tracking-[-4.2px] uppercase">BATTLE PARTNERS</span>
+                  <span class="text-white font-roboto text-[16px] font-medium leading-[normal] uppercase">JAPANESE</span>
+                  <span class="text-white font-roboto text-[16px] font-medium leading-[normal] uppercase">3-PACKS</span>
+                  <div class="flex justify-end w-full">
+                    <span class="flex px-[12px] py-[8px] justify-center items-center gap-[10px] bg-[#FFD700] text-black font-roboto text-[20px] font-medium leading-[normal] uppercase">FROM $10.50</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="flex justify-center">
+            <button class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[20px] flex w-[231px] h-[63px] px-[44px] py-[22px] flex-col items-center gap-[23px] shrink-0 bg-white">VIEW ALL</button>
+          </div>
     </div>
+
 </section>
