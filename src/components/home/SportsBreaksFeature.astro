@@ -1,7 +1,7 @@
 ---
 // No imports needed for public images in Astro
 ---
-<section class="bg-white bg-[url('public/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-center bg-[100%_auto] pt-20 pb-20">
+<section class="bg-white bg-[url('/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-center bg-[100%_auto] pt-20 pb-20">
     <div class="container flex flex-col items-center justify-center mx-auto py-12">
         <div class="relative grid grid-cols-3 items-center justify-center w-full max-w-[1400px] gap-12">
             <div class="flex flex-col items-end justify-center">
@@ -19,7 +19,7 @@
         </div>
         <div class="w-full flex flex-row justify-center gap-8 mt-16 mb-20">
             {Array(3).fill(0).map((_, i) => (
-              <div class="flex p-[20px_20px_32px_20px] flex-col items-start gap-6 flex-[1_0_0] rounded-t-[24px] border-[3px] border-black bg-white bg-[url('public/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-top bg-[110%_auto]">
+              <div class="flex p-[20px_20px_32px_20px] flex-col items-start gap-6 flex-[1_0_0] rounded-t-[24px] border-[3px] border-black bg-white bg-[url('/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-top bg-[110%_auto]">
                 <img src="/images/pokebreaks/pb-chilling-reign.png" alt="Chilling Reign Pack" class="object-contain -mt-20 mb-12 z-10" />
                 <div>
                   <span class="flex h-[41px] p-[20px] flex-col justify-center items-center gap-[10px] bg-[#7E1AFF] text-white font-lexend-mega text-[16px] font-extrabold leading-[normal] tracking-[-2.4px] uppercase">NEW ARRIVED!</span>
