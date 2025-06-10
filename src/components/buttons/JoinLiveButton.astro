@@ -1,0 +1,15 @@
+---
+interface Props {
+  url: string;
+  target?: string;
+}
+const { url, target = "_blank" } = Astro.props;
+---
+<a href={url} target={target} class="no-underline">
+  <button class="group relative border border-white border-[1.5px] flex flex-col items-center justify-center w-[231px] h-[63px] px-[16px] py-[22px] overflow-hidden [background:radial-gradient(208.1%_64.03%_at_50%_-30%,_#FFD700_0%,_#FFD700_100%)]">
+    <div class="relative w-full h-full flex flex-col items-center">
+      <span class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[15px] transition-all duration-500 transform group-hover:-translate-y-8 group-hover:opacity-0 group-hover:scale-75">JOIN LIVE!</span>
+      <span class="text-black text-center font-lexend-mega text-[28px] font-bold leading-[15px] transition-all duration-500 transform translate-y-12 opacity-0 scale-75 group-hover:translate-y-[-14px] group-hover:opacity-100 group-hover:scale-100">NOW!</span>
+    </div>
+  </button>
+</a> 

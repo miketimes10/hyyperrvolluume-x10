@@ -1,31 +1,10 @@
 ---
-import { getProducts } from "./../utils/shopify";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Products from "../components/Products.astro";
-import { setCache } from "../utils/cache";
+import HeroSlider from "../components/HeroSlider.astro";
 
-const title = "Astro + Shopify";
-const headers = Astro.request.headers;
-const ip = headers.get("x-vercel-forwarded-for") || Astro.clientAddress;
-const products = await getProducts({ buyerIP: ip });
-
-setCache.short(Astro);
+const title = "Poke Breaks";
 ---
 
 <BaseLayout title={title}>
-  <div class="container py-16 sm:py-20">
-    <h1>Hello World</h1>
-  </div>
-  <div class="container py-16 sm:py-20">
-    <div class="w-full bg-black text-yellow-400 py-16 px-8">
-      <div class="max-w-3xl">
-        <h2 class="text-4xl font-bold mb-6">Ready to Get Started?</h2>
-        <p class="text-xl mb-8">Join thousands of satisfied customers who have already made their purchase.</p>
-        <a href="/products" class="inline-block bg-yellow-400 text-black font-bold py-3 px-8 rounded-lg hover:bg-yellow-300 transition-colors">
-          Shop Now
-        </a>
-      </div>
-    </div>
-  </div>
-  <Products products={products} />
+  <HeroSlider />
 </BaseLayout>

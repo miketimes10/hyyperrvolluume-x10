@@ -1,5 +1,5 @@
 {
-  "name": "@example/minimal",
+  "name": "hypervolume",
   "type": "module",
   "version": "0.0.1",
   "private": true,
@@ -8,29 +8,20 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "typecheck": "tsc --noEmit"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/svelte": "^7.1.0",
-    "@astrojs/vercel": "^8.0.4",
     "@astrojs/tailwind": "^5.1.0",
     "@nanostores/persistent": "^1.0.0",
-    "@shopify/hydrogen-react": "^2024.1.0",
     "astro": "^5.9.1",
     "nanostores": "^1.0.1",
-    "svelte": "^5.33.18",
-    "zod": "^3.25.56"
+    "svelte": "^5.33.19"
   },
   "devDependencies": {
     "prettier": "^3.5.3",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.6.12",
-    "tailwindcss": "^3.4.1",
-    "typescript": "^5.8.3"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "packageManager": "pnpm@10.11.1+sha512.e519b9f7639869dc8d5c3c5dfef73b3f091094b0a006d7317353c72b124e80e1afd429732e28705ad6bfa1ee879c1fce46c128ccebd3192101f43dd67c667912"
+    "tailwindcss": "^3.4.1"
+  }
 }
