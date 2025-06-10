@@ -1,10 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HeroSlider from "../components/HeroSlider.astro";
+import HeroSlider from "../components/home/HeroSlider.astro";
+import LiveBreaks from "../components/home/LiveBreaks.astro";
+import PokeBreaksFeature from "../components/home/PokeBreaksFeature.astro";
 
 const title = "Poke Breaks";
 ---
 
 <BaseLayout title={title}>
   <HeroSlider />
+  <LiveBreaks />
+  <PokeBreaksFeature />
 </BaseLayout>

@@ -1,5 +1,5 @@
 ---
-import JoinLiveButton from './buttons/JoinLiveButton.astro';
+import JoinLiveButton from '../buttons/JoinLiveButton.astro';
 // No props for now, static content/structure
 ---
 
@@ -8,22 +8,22 @@ import JoinLiveButton from './buttons/JoinLiveButton.astro';
   <div class="absolute inset-0 w-full h-full flex items-center justify-start">
     <!-- Slide 1 -->
     <div class="w-full h-full flex flex-col justify-center text-left text-white bg-[url('/images/hero-slider/slide1.png')] bg-cover bg-center bg-no-repeat">
-      <div class="w-full h-full flex flex-col justify-center bg-gradient-to-r from-black/80 to-black/20 px-12">
+      <div class="container w-full h-full flex flex-col justify-center bg-gradient-to-r from-black/80 to-black/20">
         <h2 class="text-white font-lexend-mega text-[64px] font-medium leading-none tracking-[-9.6px] uppercase pb-4">WELCOME TO</h2>
         <h1 class="text-white font-lexend-mega text-[108px] font-extrabold leading-none tracking-[-16.2px] uppercase pb-7">POKE BREAKS</h1>
-        <JoinLiveButton url="https://example.com" target="_blank" />
+        <JoinLiveButton url="#" target="_blank" />
       </div>
     </div>
   </div>
 
   <!-- Navigation Dots -->
-  <div class="absolute left-12 bottom-8 flex space-x-2">
+  <div class="absolute left-[5rem] bottom-8 flex space-x-2">
     <span class="w-3 h-3 bg-yellow-400 rounded-full inline-block"></span>
     <span class="w-3 h-3 bg-white/60 rounded-full inline-block"></span>
   </div>
 
   <!-- Social Media Bar -->
-  <div class="absolute right-0 top-0 h-full flex flex-col items-center justify-between px-6 py-14 bg-black/80">
+  <div class="absolute right-0 top-0 h-full flex flex-col items-center justify-between px-6 py-14 bg-black">
     <span class="text-white font-lexend-mega text-[16px] font-normal leading-[normal] tracking-[1.6px] uppercase [writing-mode:_vertical-rl]">FOLLOW US ON SOCIAL MEDIA!</span>
     <div class="flex flex-col space-y-6 text-yellow-400 text-2xl">
       <a href="#" aria-label="TikTok">
