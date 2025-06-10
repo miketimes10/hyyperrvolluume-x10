@@ -15,6 +15,7 @@
   "dependencies": {
     "@astrojs/svelte": "^7.1.0",
     "@astrojs/tailwind": "^5.1.0",
+    "@astrojs/vercel": "^8.1.5",
     "@nanostores/persistent": "^1.0.0",
     "astro": "^5.9.1",
     "nanostores": "^1.0.1",
