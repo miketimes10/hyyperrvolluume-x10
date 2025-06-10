@@ -1,0 +1,43 @@
+---
+// No imports needed for public images in Astro
+---
+<section class="bg-white pt-20 pb-20">
+    <div class="container flex flex-col items-center justify-center mx-auto py-12">
+        <div class="relative grid grid-cols-3 items-center justify-center w-full max-w-[1400px] gap-12">
+            <div class="flex flex-col items-end justify-center">
+                <span class="text-black text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">THE</span>
+            </div>
+            <div class="flex flex-col items-center justify-center">
+                <img src="/images/sportsbreaks/sb-logo.png" alt="Sports Breaks Logo" class="w-full  max-w-[415px] object-cover" />
+            </div>
+            <div class="flex flex-col items-start justify-center">
+                <span class="text-black text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">Shop</span>
+            </div>
+        </div>
+        <div class="flex flex-col items-center justify-center mt-7 mb-20">
+            <span class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[20px]">THE INCREDIBLE CARD GAME</span>
+        </div>
+        <div class="w-full flex flex-row justify-center gap-8 mt-16 mb-20">
+            {Array(3).fill(0).map((_, i) => (
+              <div class="flex p-[20px_20px_32px_20px] flex-col items-start gap-6 flex-[1_0_0] rounded-t-[24px] border-[3px] border-black bg-white">
+                <img src="/images/pokebreaks/pb-chilling-reign.png" alt="Chilling Reign Pack" class="object-contain -mt-20 mb-12 z-10" />
+                <div>
+                  <span class="flex h-[41px] p-[20px] flex-col justify-center items-center gap-[10px] bg-[#7E1AFF] text-white font-lexend-mega text-[16px] font-extrabold leading-[normal] tracking-[-2.4px] uppercase">NEW ARRIVED!</span>
+                </div>
+                <div class=" flex flex-col items-start w-full">
+                  <span class="text-black font-lexend-mega text-[28px] font-extrabold leading-[normal] tracking-[-4.2px] uppercase">BATTLE PARTNERS</span>
+                  <span class="text-black font-roboto text-[16px] font-medium leading-[normal] uppercase">JAPANESE</span>
+                  <span class="text-black font-roboto text-[16px] font-medium leading-[normal] uppercase">3-PACKS</span>
+                  <div class="flex justify-end w-full">
+                    <span class="flex px-[12px] py-[8px] justify-center items-center gap-[10px] bg-[#FFD700] text-black font-roboto text-[20px] font-medium leading-[normal] uppercase">FROM $10.50</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="flex justify-center">
+            <button class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[20px] flex w-[231px] h-[63px] px-[44px] py-[22px] flex-col items-center gap-[23px] shrink-0 bg-[#FFD700]">VIEW ALL</button>
+          </div>
+    </div>
+
+</section>
