@@ -55,7 +55,7 @@ const { title, description = defaultDesc } = Astro.props as Props;
     <title>{title}</title>
     <meta name="description" content={description} />
   </head>
-  <body>
+  <body class="relative">
     <!-- <AnnouncementBar /> -->
     <CartDrawer client:idle />
     <Header />
