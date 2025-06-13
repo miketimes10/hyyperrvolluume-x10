@@ -1,0 +1,21 @@
+---
+interface Props {
+  href?: string;
+  text: string;
+  target?: '_blank' | '_self' | '_parent' | '_top';
+}
+
+const { href = "#", text, target = '_self' } = Astro.props;
+const rel = target === '_blank' ? 'noopener noreferrer' : undefined;
+---
+
+<a 
+  href={href} 
+  target={target}
+  rel={rel}
+  class="bg-white hover:bg-white/80 flex w-[231px] h-[63px] p-1 flex-col items-center justify-center gap-[23px]"
+>
+  <button class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[20px]">
+    {text}
+  </button>
+</a> 

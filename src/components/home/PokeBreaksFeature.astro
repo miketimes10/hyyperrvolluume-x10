@@ -1,5 +1,5 @@
 ---
-// No imports needed for public images in Astro
+import PrimaryButtonWhite from '../buttons/PrimaryButtonWhite.astro';
 ---
 <section class="bg-black pt-40 pb-20">
     <img src="/images/pokebreaks/pb-spread-bg.png" alt="Poke Breaks Feature" class="w-full h-full object-cover" />
@@ -34,7 +34,7 @@
             ))}
           </div>
           <div class="flex justify-center">
-            <button class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[20px] flex w-[231px] h-[63px] px-[44px] py-[22px] flex-col items-center gap-[23px] shrink-0 bg-white">VIEW ALL</button>
+            <PrimaryButtonWhite text="VIEW ALL!" href="#" target="_self" />
           </div>
     </div>
 

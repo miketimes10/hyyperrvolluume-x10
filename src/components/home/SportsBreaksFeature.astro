@@ -1,5 +1,5 @@
 ---
-// No imports needed for public images in Astro
+import PrimaryButtonYellow from '../buttons/PrimaryButtonYellow.astro';
 ---
 <section class="bg-white bg-[url('/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-center bg-[100%_auto] pt-20 pb-20">
     <div class="container flex flex-col items-center justify-center mx-auto py-12">
@@ -36,7 +36,7 @@
             ))}
           </div>
           <div class="flex justify-center">
-            <button class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[20px] flex w-[231px] h-[63px] px-[44px] py-[22px] flex-col items-center gap-[23px] shrink-0 bg-[#FFD700]">VIEW ALL</button>
+            <PrimaryButtonYellow text="VIEW ALL!" href="#" target="_self" />
           </div>
     </div>
 
