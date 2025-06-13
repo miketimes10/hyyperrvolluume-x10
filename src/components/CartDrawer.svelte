@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { run } from 'svelte/legacy';
+  import { run } from "svelte/legacy";
 
   import { fade, fly } from "svelte/transition";
   import {
@@ -15,9 +15,9 @@
   let cartDrawerEl: HTMLDivElement = $state();
 
   // Add classes to cart line items if cart is updating
-  let cartIsUpdatingClass = $derived($isCartUpdating
-    ? "opacity-50 pointer-events-none"
-    : "");
+  let cartIsUpdatingClass = $derived(
+    $isCartUpdating ? "opacity-50 pointer-events-none" : "",
+  );
 
   // Add focus to cart drawer when it opens
   run(() => {
@@ -53,8 +53,8 @@
     <div
       in:fade={{ duration: 500 }}
       out:fade={{ duration: 500 }}
-      class="fixed inset-0 bg-slate-400/50 backdrop-blur-sm transition-opacity"
-></div>
+      class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+    ></div>
 
     <div class="fixed inset-0 overflow-hidden">
       <div class="absolute inset-0 overflow-hidden">
@@ -71,15 +71,17 @@
             class="pointer-events-auto w-screen max-w-lg max-h-screen bg-white"
           >
             <div class="flex flex-col min-h-full max-h-screen">
-              <div class="flex items-start justify-between shadow-sm p-5">
+              <div
+                class="flex items-start justify-between shadow-sm p-5 bg-black text-white"
+              >
                 <h2
-                  class="text-2xl flex gap-4 items-center font-bold text-zinc-800"
+                  class="text-2xl flex gap-4 items-center font-lexend-mega font-bold"
                   id="slide-over-title"
                 >
                   Your cart
                   {#if $isCartUpdating}
                     <svg
-                      class="animate-spin -ml-1 mr-3 h-4 w-4"
+                      class="animate-spin -ml-1 mr-3 h-4 w-4 text-yellow-400"
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
@@ -104,10 +106,9 @@
                   <button
                     onclick={() => closeCartDrawer()}
                     type="button"
-                    class="-m-2 p-2 text-gray-400 hover:text-gray-500"
+                    class="-m-2 p-2 text-white hover:text-yellow-400 transition-colors"
                   >
                     <span class="sr-only">Close panel</span>
-                    <!-- Heroicon name: outline/x-mark -->
                     <svg
                       class="h-6 w-6"
                       xmlns="http://www.w3.org/2000/svg"
@@ -127,10 +128,11 @@
                 </div>
               </div>
 
-              <div class="flex-1 overflow-y-scroll">
+              <div
+                class="flex-1 overflow-y-scroll bg-[url('/images/how-it-works-bg.png')] bg-cover [&::-webkit-scrollbar]:w-[3px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-zinc-600 [&::-webkit-scrollbar-thumb]:rounded-full"
+              >
                 <div class="px-5">
                   {#if $cart && $cart.lines?.nodes.length > 0}
-                    <!-- svelte-ignore a11y_no_redundant_roles -->
                     <ul
                       role="list"
                       class="divide-y divide-zinc-100 {cartIsUpdatingClass}"
@@ -151,13 +153,16 @@
                             class="col-span-7 lg:col-span-8 flex flex-col gap-2"
                           >
                             <a
-                              class="hover:underline w-fit"
+                              class="text-white hover:text-yellow-400 transition-colors w-fit font-lexend-mega font-medium"
                               href={`/products/${item.merchandise.product.handle}`}
                             >
                               {item.merchandise.product.title}
                             </a>
-                            <p class="text-xs">
-                              <Money price={item.cost.amountPerQuantity} />
+                            <p class="text-sm text-white">
+                              <Money
+                                price={item.cost.amountPerQuantity}
+                                showCurrency={true}
+                              />
                             </p>
                           </div>
                           <div
@@ -169,6 +174,7 @@
                               }}
                               type="button"
                               disabled={$isCartUpdating}
+                              class="text-zinc-400 hover:text-red-500 transition-colors"
                             >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -186,8 +192,11 @@
                               </svg>
                             </button>
                             <div>
-                              <p class="font-medium">
-                                <Money price={item.cost.totalAmount} />
+                              <p class="font-medium text-white">
+                                <Money
+                                  price={item.cost.totalAmount}
+                                  showCurrency={true}
+                                />
                               </p>
                             </div>
                           </div>
@@ -196,10 +205,10 @@
                     </ul>
                   {:else}
                     <div class="text-center mt-20">
-                      <p class="text-gray-500">Your cart is empty</p>
+                      <p class="text-white">Your cart is empty</p>
                       <a
                         href="/"
-                        class="font-semibold text-emerald-900 hover:text-emerald-700"
+                        class="font-medium text-yellow-400 hover:text-yellow-500 transition-colors"
                       >
                         Continue Shopping
                         <span aria-hidden="true"> &rarr;</span>
@@ -211,9 +220,9 @@
 
               <div class="">
                 {#if $cart && $cart.lines?.nodes.length > 0}
-                  <div class="border-t border-zinc-200 py-6 px-4 sm:px-6">
+                  <div class="border-t border-zinc-800 py-6 px-4 sm:px-6 bg-black text-white">
                     <div
-                      class="flex justify-between text-base font-medium text-gray-900"
+                      class="flex justify-between text-base font-medium"
                     >
                       <p>Subtotal</p>
                       <p>
@@ -223,11 +232,18 @@
                         />
                       </p>
                     </div>
-                    <p class="mt-0.5 text-sm text-gray-500">
+                    <p class="mt-0.5 text-sm text-zinc-400">
                       Shipping and taxes calculated at checkout.
                     </p>
                     <div class="mt-6">
-                      <a href={$cart.checkoutUrl} class="button">Checkout</a>
+                      <a 
+                        href={$cart.checkoutUrl} 
+                        class="bg-[#FFD700] hover:bg-yellow-400/80 flex w-full h-[63px] p-1 flex-col items-center justify-center gap-[23px]"
+                      >
+                        <button class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[20px]">
+                          Checkout
+                        </button>
+                      </a>
                     </div>
                   </div>
                 {/if}
