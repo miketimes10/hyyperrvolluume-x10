@@ -1,6 +1,9 @@
 ---
 import Logo from "./Logo.astro";
 import CartIcon from "./CartIcon.svelte";
+
+// Get current path for active link detection
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-40">
@@ -10,27 +13,55 @@ import CartIcon from "./CartIcon.svelte";
         <span class="sr-only">Logo</span>
         <Logo />
       </a>
-      <div class="justify-self-end flex flex-row gap-6 items-center pl-6 py-1">
-        <ul class="flex flex-row gap-6 items-center">
-          <li class="text-white text-sm font-lexend-mega">
-            <a href="/#">
+      <div class="justify-self-end flex flex-row gap-10 items-center pl-6 py-1">
+        <ul class="flex flex-row gap-12 items-center">
+          <li class="relative">
+            <a href="/poke-breaks" class={`text-sm font-lexend-mega ${currentPath === '/poke-breaks' ? 'text-yellow-400' : 'text-white'}`}>
               Poke Breaks
             </a>
+            {currentPath === '/poke-breaks' && (
+              <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="98" height="8" viewBox="0 0 98 8" fill="none">
+                  <path d="M0.732422 0.953037H97.7324L0.732422 7.04696V0.953037Z" fill="#FFD700"/>
+                </svg>
+              </div>
+            )}
           </li>
-          <li class="text-white text-sm font-lexend-mega">
-            <a href="/#">
+          <li class="relative">
+            <a href="/sports-breaks" class={`text-sm font-lexend-mega ${currentPath === '/sports-breaks' ? 'text-yellow-400' : 'text-white'}`}>
               Sports Breaks
             </a>
+            {currentPath === '/sports-breaks' && (
+              <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="98" height="8" viewBox="0 0 98 8" fill="none">
+                  <path d="M0.732422 0.953037H97.7324L0.732422 7.04696V0.953037Z" fill="#FFD700"/>
+                </svg>
+              </div>
+            )}
           </li>
-          <li class="text-white text-sm font-lexend-mega">
-            <a href="/#"></a>
+          <li class="relative">
+            <a href="/about" class={`text-sm font-lexend-mega ${currentPath === '/about' ? 'text-yellow-400' : 'text-white'}`}>
               About Us
             </a>
+            {currentPath === '/about' && (
+              <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="98" height="8" viewBox="0 0 98 8" fill="none">
+                  <path d="M0.732422 0.953037H97.7324L0.732422 7.04696V0.953037Z" fill="#FFD700"/>
+                </svg>
+              </div>
+            )}
           </li>
-          <li class="text-white text-sm font-lexend-mega">
-            <a href="/#">
+          <li class="relative">
+            <a href="/shop" class={`text-sm font-lexend-mega ${currentPath === '/shop' ? 'text-yellow-400' : 'text-white'}`}>
               Shop
             </a>
+            {currentPath === '/shop' && (
+              <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="98" height="8" viewBox="0 0 98 8" fill="none">
+                  <path d="M0.732422 0.953037H97.7324L0.732422 7.04696V0.953037Z" fill="#FFD700"/>
+                </svg>
+              </div>
+            )}
           </li>
         </ul>
         <div class="flex flex-row gap-6 items-center pl-6 py-1 border-l-2 border-white">
