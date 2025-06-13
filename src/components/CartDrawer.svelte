@@ -140,7 +140,7 @@
                       {#each $cart.lines?.nodes as item}
                         <li class="grid py-8 grid-cols-12 gap-3">
                           <div
-                            class="overflow-hidden rounded-lg col-span-3 lg:col-span-2"
+                            class="overflow-hidden rounded-lg  col-span-3 lg:col-span-2"
                           >
                             <ShopifyImage
                               image={item.merchandise.image}

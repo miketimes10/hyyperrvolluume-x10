@@ -79,6 +79,19 @@ fragment productFragment on Product {
     height
     altText
   }
+  metafields(identifiers: [{ namespace: "custom", key: "featured_collection_image" }]) {
+    key
+    value
+    type
+    reference {
+      ... on MediaImage {
+        image {
+          url
+          altText
+        }
+      }
+    }
+  }
 }
 `;
 
@@ -165,4 +178,19 @@ export const RemoveCartLinesMutation = `#graphql
     }
   }
   ${CART_FRAGMENT}
+`;
+
+export const CollectionProductsQuery = `#graphql
+  query ($handle: String!, $first: Int!) {
+    collection(handle: $handle) {
+      products(first: $first) {
+        edges {
+          node {
+            ...productFragment
+          }
+        }
+      }
+    }
+  }
+  ${PRODUCT_FRAGMENT}
 `;

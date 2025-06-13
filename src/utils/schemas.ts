@@ -74,5 +74,16 @@ export const ProductResult = z
       nodes: z.array(VariantResult),
     }),
     featuredImage: ImageResult.nullable(),
+    metafields: z.array(z.object({
+      key: z.string(),
+      value: z.string(),
+      type: z.string(),
+      reference: z.object({
+        image: z.object({
+          url: z.string(),
+          altText: z.string().nullable()
+        })
+      }).nullable()
+    }))
   })
   .nullable();

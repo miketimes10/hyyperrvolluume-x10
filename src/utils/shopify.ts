@@ -9,6 +9,7 @@ import {
   GetCartQuery,
   RemoveCartLinesMutation,
   ProductRecommendationsQuery,
+  CollectionProductsQuery,
 } from "./graphql";
 
 // Make a request to Shopify's GraphQL API  and return the data object from the response body as JSON data.
@@ -180,4 +181,30 @@ export const getCart = async (id: string) => {
   const parsedCart = CartResult.parse(cart);
 
   return parsedCart;
+};
+
+// Get products from a specific collection
+export const getCollectionProducts = async (options: {
+  handle: string;
+  limit?: number;
+  buyerIP: string;
+}) => {
+  const { handle, limit = 3, buyerIP } = options;
+
+  const data = await makeShopifyRequest(
+    CollectionProductsQuery,
+    { handle, first: limit },
+    buyerIP
+  );
+  const { collection } = data;
+
+  if (!collection) {
+    throw new Error("Collection not found");
+  }
+
+  const productsList = collection.products.edges.map((edge: any) => edge.node);
+  const ProductsResult = z.array(ProductResult);
+  const parsedProducts = ProductsResult.parse(productsList);
+
+  return parsedProducts;
 };

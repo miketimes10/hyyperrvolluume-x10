@@ -1,5 +1,17 @@
 ---
 import PrimaryButtonWhite from '../buttons/PrimaryButtonWhite.astro';
+import { getCollectionProducts } from '../../utils/shopify';
+import ProductCard from '../ProductCard.astro';
+
+// Get the buyer's IP address
+const ip = Astro.request.headers.get("x-vercel-forwarded-for") || Astro.clientAddress;
+
+// Fetch products from the "pokebreaks" collection
+const products = await getCollectionProducts({
+  handle: "homepage-poke-breaks-collection",
+  limit: 3,
+  buyerIP: ip
+});
 ---
 <section class="bg-black pt-40 pb-20">
     <img src="/images/pokebreaks/pb-spread-bg.png" alt="Poke Breaks Feature" class="w-full h-full object-cover" />
@@ -14,28 +26,36 @@ import PrimaryButtonWhite from '../buttons/PrimaryButtonWhite.astro';
             </div>
         </div>
         <div class="w-full flex flex-row justify-center gap-8 mt-16 mb-12">
-            {Array(3).fill(0).map((_, i) => (
-              <div class="flex px-[20px] pt-[20px] pb-[32px] flex-col items-start gap-[24px] flex-[1_0_0] rounded-t-[24px] border-[3px] border-[#FFD700] bg-[#181818] mt-32 bg-[url('/images/pokebreaks/dots-bg-product.svg')] bg-no-repeat bg-top bg-[125%_auto]">
-                <img src="/images/pokebreaks/pb-chilling-reign.png" alt="Chilling Reign Pack" class="object-contain -mt-20 mb-12 z-10" />
-                <div>
-                  <span class="flex h-[41px] p-[20px] flex-col justify-center items-center gap-[10px] bg-[#7E1AFF] text-white font-lexend-mega text-[16px] font-extrabold leading-[normal] tracking-[-2.4px] uppercase">
-                    NEW ARRIVED!
-                  </span>
-                </div>
-                <div class=" flex flex-col items-start w-full">
-                  <span class="text-white font-lexend-mega text-[28px] font-extrabold leading-[normal] tracking-[-4.2px] uppercase">BATTLE PARTNERS</span>
-                  <span class="text-white font-roboto text-[16px] font-medium leading-[normal] uppercase">JAPANESE</span>
-                  <span class="text-white font-roboto text-[16px] font-medium leading-[normal] uppercase">3-PACKS</span>
-                  <div class="flex justify-end w-full">
-                    <span class="flex px-[12px] py-[8px] justify-center items-center gap-[10px] bg-[#FFD700] text-black font-roboto text-[20px] font-medium leading-[normal] uppercase">FROM $10.50</span>
+            {products.map((product) => {
+              const featuredImage = product.metafields?.find(m => m.key === 'featured_collection_image')?.reference?.image;
+              return (
+                <a href={`/products/${product.handle}`} class="flex-[1_0_0]">
+                  <div class="flex px-[20px] pt-[20px] pb-[32px] flex-col items-start gap-[24px] rounded-t-[24px] border-[3px] border-[#FFD700] bg-[#181818] mt-32 bg-[url('/images/pokebreaks/dots-bg-product.svg')] bg-no-repeat bg-top bg-[125%_auto]">
+                    {featuredImage && (
+                      <img src={featuredImage.url} alt={featuredImage.altText || product.title || 'Product image'} class="object-contain -mt-20 mb-12 z-10" />
+                    )}
+                    <div>
+                      <span class="flex h-[41px] p-[20px] flex-col justify-center items-center gap-[10px] bg-[#7E1AFF] text-white font-lexend-mega text-[16px] font-extrabold leading-[normal] tracking-[-2.4px] uppercase">
+                        NEW ARRIVED!
+                      </span>
+                    </div>
+                    <div class="flex flex-col items-start w-full">
+                      <span class="text-white font-lexend-mega text-[28px] font-extrabold leading-[normal] tracking-[-4.2px] uppercase">{product.title || 'Product'}</span>
+                      <div class="flex justify-end w-full">
+                        {product.variants.nodes[0]?.price && (
+                          <span class="flex px-[12px] py-[8px] justify-center items-center gap-[10px] bg-[#FFD700] text-black font-roboto text-[20px] font-medium leading-[normal] uppercase">
+                            FROM ${product.variants.nodes[0].price.amount}
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </a>
+              );
+            })}
           </div>
           <div class="flex justify-center">
-            <PrimaryButtonWhite text="VIEW ALL!" href="#" target="_self" />
+            <PrimaryButtonWhite text="VIEW ALL!" href="/collections/homepage-poke-breaks-collection" target="_self" />
           </div>
     </div>
-
 </section>
