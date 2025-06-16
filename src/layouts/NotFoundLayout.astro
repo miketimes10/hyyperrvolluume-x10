@@ -15,14 +15,23 @@ const { title = defaultTitle, message = defaultTitle } = Astro.props as Props;
 
 <BaseLayout title={title}>
   <div class="container grid justify-center py-44 text-center">
-    <span class="text-6xl font-bold text-emerald-900">404</span>
-    <h1 class="mt-4 text-xl">{message}</h1>
+    <span class="text-6xl font-bold text-white font-lexend-mega text-[108px] font-extrabold leading-none tracking-[-10] uppercase pb-7">404</span>
+  <h1 class="mt-4 text-xl text-white font-lexend-mega text-[64px] font-medium leading-none uppercase pb-4">PAGE NOT FOUND!</h1>
     <a
       href="/"
-      class="mt-6 font-semibold text-emerald-900 hover:text-emerald-700"
+      class="mt-6 font-semibold text-black uppercase px-8 py-4 bg-yellow-400"
     >
       Go back home
       <span aria-hidden="true"> &rarr;</span>
     </a>
   </div>
+  <style>
+    body {
+      background-color: #000 !important;
+      background-image: url('/images/how-it-works-bg.png') !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+    }
+  </style>
 </BaseLayout>
+
