@@ -44,7 +44,7 @@ const products = await getCollectionProducts({
                     </div>
                     <div class="flex flex-col items-start w-full">
                       <span class="text-black font-lexend-mega text-[28px] font-extrabold leading-[normal] tracking-[-4.2px] uppercase">{product.title || 'Product'}</span>
-                      <div class="flex justify-end w-full">
+                      <div class="flex justify-end w-full mt-6">
                         {product.variants.nodes[0]?.price && (
                           <span class="flex px-[12px] py-[8px] justify-center items-center gap-[10px] bg-[#FFD700] text-black font-roboto text-[20px] font-medium leading-[normal] uppercase">
                             FROM ${product.variants.nodes[0].price.amount}
