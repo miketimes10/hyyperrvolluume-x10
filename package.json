@@ -20,17 +20,17 @@
     "@nanostores/persistent": "^1.0.0",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
-    "astro": "^5.9.1",
+    "astro": "^5.9.3",
     "nanostores": "^1.0.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "svelte": "^5.33.19",
+    "svelte": "^5.34.3",
     "typescript": "^5.8.3",
-    "zod": "^3.25.57"
+    "zod": "^3.25.64"
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^16.1.0",
+    "lint-staged": "^16.1.2",
     "prettier": "^3.5.3",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.6.12",
