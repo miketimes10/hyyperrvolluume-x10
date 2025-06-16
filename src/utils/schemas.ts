@@ -84,6 +84,6 @@ export const ProductResult = z
           altText: z.string().nullable()
         })
       }).nullable()
-    }))
+    }).nullable())
   })
   .nullable();

@@ -7,33 +7,39 @@ import JoinLiveButton from '../buttons/JoinLiveButton.astro';
   <!-- Slides Wrapper -->
   <div class="absolute inset-0 w-full h-full flex items-end justify-center">
     <!-- Slide 1 -->
-    <div class="slide w-full h-full flex flex-col justify-center text-left text-white bg-[url('/images/hero-slider/slide1.png')] bg-cover bg-center bg-no-repeat">
-      <div class="w-full h-full flex flex-col justify-end bg-gradient-to-r from-black/80 to-black/20">
+    <div class="slide w-full h-full flex flex-col justify-center text-left text-white relative">
+      <video 
+        class="absolute inset-0 w-full h-full object-cover"
+        autoplay 
+        muted 
+        loop 
+        playsinline
+      >
+        <source src="public/video/SportsBreaks-Banner-1.mp4" type="video/mp4">
+      </video>
+      <div class="w-full h-full flex flex-col justify-end bg-gradient-to-r from-black/80 to-black/20 relative z-10">
+        <div class="container mb-24">
+          <h2 class="text-white font-lexend-mega text-[64px] font-medium leading-none tracking-[-9.6px] uppercase pb-4">WELCOME TO</h2>
+          <h1 class="text-white font-lexend-mega text-[108px] font-extrabold leading-none tracking-[-16.2px] uppercase pb-7">SPORTS BREAKS</h1>
+          <JoinLiveButton url="#" target="_blank" />
+        </div>
+      </div>
+    </div>
+
+    <div class="slide w-full h-full flex flex-col justify-center text-left text-white relative">
+      <video 
+        class="absolute inset-0 w-full h-full object-cover"
+        autoplay 
+        muted 
+        loop 
+        playsinline
+      >
+        <source src="public/video/PokeBreaks-Banner-1.mp4" type="video/mp4">
+      </video>
+      <div class="w-full h-full flex flex-col justify-end bg-gradient-to-r from-black/80 to-black/20 relative z-10">
         <div class="container mb-24">
           <h2 class="text-white font-lexend-mega text-[64px] font-medium leading-none tracking-[-9.6px] uppercase pb-4">WELCOME TO</h2>
           <h1 class="text-white font-lexend-mega text-[108px] font-extrabold leading-none tracking-[-16.2px] uppercase pb-7">POKE BREAKS</h1>
-          <JoinLiveButton url="#" target="_blank" />
-        </div>
-      </div>
-    </div>
-
-    <!-- Slide 2 -->
-    <div class="slide w-full h-full flex flex-col justify-center text-left text-white bg-[url('https://picsum.photos/960/540/?blur')] bg-cover bg-center bg-no-repeat">
-      <div class="w-full h-full flex flex-col justify-end bg-gradient-to-r from-black/80 to-black/20">
-        <div class="container mb-24">
-          <h2 class="text-white font-lexend-mega text-[64px] font-medium leading-none tracking-[-9.6px] uppercase pb-4">JOIN US</h2>
-          <h1 class="text-white font-lexend-mega text-[108px] font-extrabold leading-none tracking-[-16.2px] uppercase pb-7">LIVE STREAMS</h1>
-          <JoinLiveButton url="#" target="_blank" />
-        </div>
-      </div>
-    </div>
-
-    <!-- Slide 3 -->
-    <div class="slide w-full h-full flex flex-col justify-center text-left text-white bg-[url('https://picsum.photos/965/540/?blur')] bg-cover bg-center bg-no-repeat">
-      <div class="w-full h-full flex flex-col justify-end bg-gradient-to-r from-black/80 to-black/20">
-        <div class="container mb-24">
-          <h2 class="text-white font-lexend-mega text-[64px] font-medium leading-none tracking-[-9.6px] uppercase pb-4">EXCLUSIVE</h2>
-          <h1 class="text-white font-lexend-mega text-[108px] font-extrabold leading-none tracking-[-16.2px] uppercase pb-7">CONTENT</h1>
           <JoinLiveButton url="#" target="_blank" />
         </div>
       </div>
@@ -44,11 +50,11 @@ import JoinLiveButton from '../buttons/JoinLiveButton.astro';
   </div>
 
   <!-- Navigation Dots -->
-  <div class="container absolute h-[25px] bottom-10 left-1/2 -translate-x-1/2">
+  <div class="container absolute h-[25px] bottom-10 left-1/2 -translate-x-1/2 z-50">
     <div class="flex px-1 space-x-2" id="slide-dots">
       <span class="dot w-3 h-3 bg-yellow-400 rounded-full inline-block cursor-pointer"></span>
       <span class="dot w-3 h-3 bg-white rounded-full inline-block cursor-pointer"></span>
-      <span class="dot w-3 h-3 bg-white rounded-full inline-block cursor-pointer"></span>
+      <!-- <span class="dot w-3 h-3 bg-white rounded-full inline-block cursor-pointer"></span> -->
     </div>
   </div>
 </div>

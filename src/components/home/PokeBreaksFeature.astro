@@ -27,12 +27,14 @@ const products = await getCollectionProducts({
         </div>
         <div class="w-full flex flex-row justify-center gap-8 mt-16 mb-12">
             {products.map((product) => {
-              const featuredImage = product.metafields?.find(m => m.key === 'featured_collection_image')?.reference?.image;
+              if (!product) return null;
+              const featuredImage = product.metafields?.find(m => m?.key === 'featured_collection_image')?.reference?.image;
+              const displayImage = featuredImage || product.images.nodes[0];
               return (
                 <a href={`/products/${product.handle}`} class="flex-[1_0_0]">
                   <div class="flex px-[20px] pt-[20px] pb-[32px] flex-col items-start gap-[24px] rounded-t-[24px] border-[3px] border-[#FFD700] bg-[#181818] mt-32 bg-[url('/images/pokebreaks/dots-bg-product.svg')] bg-no-repeat bg-top bg-[125%_auto]">
-                    {featuredImage && (
-                      <img src={featuredImage.url} alt={featuredImage.altText || product.title || 'Product image'} class="object-contain -mt-20 mb-12 z-10" />
+                    {displayImage && (
+                      <img src={displayImage.url} alt={displayImage.altText || product.title || 'Product image'} class="object-contain -mt-20 mb-12 z-10" />
                     )}
                     <div>
                       <span class="flex h-[41px] p-[20px] flex-col justify-center items-center gap-[10px] bg-[#7E1AFF] text-white font-lexend-mega text-[16px] font-extrabold leading-[normal] tracking-[-2.4px] uppercase">
