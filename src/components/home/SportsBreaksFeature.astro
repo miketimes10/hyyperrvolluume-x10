@@ -25,26 +25,26 @@ const products = await getCollectionProducts({
                 <span class="text-black text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">Shop</span>
             </div>
         </div>
-        <div class="flex flex-col items-center justify-center mt-7 mb-20">
+        <!-- <div class="flex flex-col items-center justify-center mt-7 mb-20">
             <span class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[20px]">THE INCREDIBLE CARD GAME</span>
-        </div>
+        </div> -->
         <div class="w-full flex flex-row justify-center gap-8 mt-16 mb-20">
             {products.map((product) => {
               if (!product) return null;
               const featuredImage = product.metafields?.find(m => m?.key === 'featured_collection_image')?.reference?.image;
               const displayImage = featuredImage || product.images.nodes[0];
               return (
-                <a href={`/products/${product.handle}`} class="flex-[1_0_0]">
-                  <div class="flex p-[20px_20px_32px_20px] flex-col items-start gap-6 flex-[1_0_0] rounded-t-[24px] border-[3px] border-black bg-white bg-[url('/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-top bg-[110%_auto]">
+                <a href={`/products/${product.handle}`} class="flex-[1_0_0] h-full">
+                  <div class="flex p-[20px_20px_32px_20px] flex-col items-start gap-6 flex-[1_0_0] rounded-t-[24px] border-[3px] border-black bg-white bg-[url('/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-top bg-[110%_auto] h-full">
                     {displayImage && (
-                      <img src={displayImage.url} alt={displayImage.altText || product.title || 'Product image'} class="object-contain -mt-20 mb-12 z-10" />
+                      <img src={displayImage.url} alt={displayImage.altText || product.title || 'Product image'} class="object-contain -mt-20 mb-12 z-10 h-auto w-[100%]" />
                     )}
                     <div>
                       <span class="flex h-[41px] p-[20px] flex-col justify-center items-center gap-[10px] bg-[#7E1AFF] text-white font-lexend-mega text-[16px] font-extrabold leading-[normal] tracking-[-2.4px] uppercase">NEW ARRIVED!</span>
                     </div>
-                    <div class="flex flex-col items-start w-full">
+                    <div class="flex flex-col items-start w-full flex-grow">
                       <span class="text-black font-lexend-mega text-[28px] font-extrabold leading-[normal] tracking-[-4.2px] uppercase">{product.title || 'Product'}</span>
-                      <div class="flex justify-end w-full mt-6">
+                      <div class="flex justify-end w-full mt-auto pt-6">
                         {product.variants.nodes[0]?.price && (
                           <span class="flex px-[12px] py-[8px] justify-center items-center gap-[10px] bg-[#FFD700] text-black font-roboto text-[20px] font-medium leading-[normal] uppercase">
                             FROM ${product.variants.nodes[0].price.amount}

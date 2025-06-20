@@ -3,5 +3,12 @@ import NotFoundLayout from "../layouts/NotFoundLayout.astro";
 
 Astro.response.status = 404;
 ---
-
+<style>
+    body {
+      background-color: #000 !important;
+      background-image: url('/images/how-it-works-bg.png') !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+    }
+  </style>
 <NotFoundLayout />
