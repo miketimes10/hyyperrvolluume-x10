@@ -17,15 +17,17 @@ const products = await getCollectionProducts({
     <img src="/images/pokebreaks/pb-spread-bg.png" alt="Poke Breaks Feature" class="w-full h-full object-cover" />
     <div class="container flex flex-col items-center justify-center mx-auto mt-[-12rem] py-12">
         <div class="relative flex flex-col items-center justify-center w-full">
-            <span class="text-white text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">THE</span>
+            <!-- <span class="text-white text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">THE</span> -->
             <img src="/images/pokebreaks/pb-logo.png" alt="Poke Breaks Logo" class="w-full  max-w-[700px] object-cover" />
-            <span class="text-white text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">Card Game</span>
+            <div class="flex flex-col items-center justify-center mt-16">
+              <span class="text-white text-center font-lexend-mega text-[24px] font-bold leading-[20px]">Featured Products</span>
+            </div>
             <!-- <div class="absolute flex flex-row items-center justify-between w-full max-w-[1100px] mt-32">
                 <span class="text-white text-center font-lexend-mega text-[20px] font-bold leading-[20px]">READY</span>
                 <span class="text-white text-center font-lexend-mega text-[20px] font-bold leading-[20px]">TO PLAY?</span>
             </div> -->
         </div>
-        <div class="w-full flex flex-row justify-center gap-8 mt-16 mb-12">
+        <div class="w-full flex flex-row justify-center gap-8 mb-12">
             {products.map((product) => {
               if (!product) return null;
               const featuredImage = product.metafields?.find(m => m?.key === 'featured_collection_image')?.reference?.image;

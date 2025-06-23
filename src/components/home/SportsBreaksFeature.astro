@@ -14,28 +14,28 @@ const products = await getCollectionProducts({
 ---
 <section class="bg-white bg-[url('/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-center bg-[100%_auto] pt-20 pb-20">
     <div class="container flex flex-col items-center justify-center mx-auto py-12">
-        <div class="relative grid grid-cols-3 items-center justify-center w-full max-w-[1400px] gap-12">
-            <div class="flex flex-col items-end justify-center">
+        <div class="relative flex flex-col items-center justify-center w-full max-w-[1400px] gap-12">
+            <!-- <div class="flex flex-col items-end justify-center">
                 <span class="text-black text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">THE</span>
-            </div>
+            </div> -->
             <div class="flex flex-col items-center justify-center">
                 <img src="/images/sportsbreaks/sb-logo.png" alt="Sports Breaks Logo" class="w-full  max-w-[415px] object-cover" />
             </div>
-            <div class="flex flex-col items-start justify-center">
+            <!-- <div class="flex flex-col items-start justify-center">
                 <span class="text-black text-center font-lexend-mega text-[80px] font-extrabold leading-[120px] tracking-[-12px] uppercase">Shop</span>
-            </div>
+            </div> -->
         </div>
-        <!-- <div class="flex flex-col items-center justify-center mt-7 mb-20">
-            <span class="text-black text-center font-lexend-mega text-[20px] font-bold leading-[20px]">THE INCREDIBLE CARD GAME</span>
-        </div> -->
-        <div class="w-full flex flex-row justify-center gap-8 mt-16 mb-20">
+        <div class="flex flex-col items-center justify-center mt-16">
+            <span class="text-black text-center font-lexend-mega text-[24px] font-bold leading-[20px]">Featured Products</span>
+        </div>
+        <div class="w-full flex flex-row justify-center gap-8 mb-12">
             {products.map((product) => {
               if (!product) return null;
               const featuredImage = product.metafields?.find(m => m?.key === 'featured_collection_image')?.reference?.image;
               const displayImage = featuredImage || product.images.nodes[0];
               return (
                 <a href={`/products/${product.handle}`} class="flex-[1_0_0] h-full">
-                  <div class="flex p-[20px_20px_32px_20px] flex-col items-start gap-6 flex-[1_0_0] rounded-t-[24px] border-[3px] border-black bg-white bg-[url('/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-top bg-[110%_auto] h-full">
+                  <div class="flex px-[20px] pt-[20px] pb-[32px] flex-col items-start gap-[24px] flex-[1_0_0] rounded-t-[24px] border-[3px] border-black bg-white bg-[url('/images/sportsbreaks/whitedots-bg.svg')] bg-no-repeat bg-top bg-[110%_auto] mt-32 h-full">
                     {displayImage && (
                       <img src={displayImage.url} alt={displayImage.altText || product.title || 'Product image'} class="object-contain -mt-20 mb-12 z-10 h-auto w-[100%]" />
                     )}

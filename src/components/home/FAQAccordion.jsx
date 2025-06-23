@@ -2,33 +2,42 @@ import React, { useState } from 'react';
 
 const faqData = [
   {
+    question: 'What types of breaks do you offer?',
+    answer:
+      'We offer both hand-curated repacks and live breaks of sealed product including booster boxes, hobby boxes, and more.',
+  },
+  {
     question: 'What is a repack?',
     answer:
       'A repack is a curated set of cards we build from our inventory. Instead of buying sealed product from a manufacturer, you\'re getting a randomized pack built by us — designed for better value, bigger hits, and more fun.',
   },
   {
-    question: 'Are the repacks built before I order?',
-    answer: 'Yes. All repacks are pre-packed and sealed before they go live on the site. That ensures fairness and prevents any manipulation based on who places the order.',
+    question: 'Are repacks built before they’re sold?',
+    answer: 'Yes. All repacks are pre-built and sealed before being listed. They’re randomized and ready to rip live.',
   },
   {
-    question: 'Do you open the packs live?',
-    answer: "Yes. Every repack is ripped live on stream. You'll see your exact pack opened in real time. We call out names, show the cards clearly, and make sure everything is transparent and hype-worthy.",
+    question: 'Can I rip it myself?',
+    answer: 'No. All products are ripped live on stream. This keeps everything transparent and adds to the excitement.',
   },
   {
-    question: 'Who packs the repacks?',
-    answer: 'All repacks are built by our internal team with strict quality standards. Each pack is thoughtfully curated using our organized inventory system, then sealed and randomized before being listed for sale. We take pride in making sure every repack delivers real value and excitement, and we never outsource or automate the process. What you see on stream is exactly what was packed.',
+    question: 'When do breaks happen?',
+    answer: 'Break schedules are posted weekly. Your order is added to the lineup as soon as it’s placed.',
   },
   {
-    question: 'Can I buy a pack and open it myself?',
-    answer: 'No. All repacks are opened live only. This is part of what makes Volume Breaks unique: the energy, the community, and the live experience are all part of the rip.',
+    question: 'What if I miss the live break?',
+    answer: 'You can rewatch the break on our saved streams. Your cards will still be sorted and shipped even if you can’t watch it live.',
+  },
+  {
+    question: 'Can I get a refund?',
+    answer: 'All sales are final once your break is complete. If something goes wrong like missing cards or shipping damage, contact us and we’ll make it right.',
+  },
+  {
+    question: 'Who builds the repacks?',
+    answer: "Our team builds every repack in-house with strict quality standards. Nothing is automated or outsourced.",
   },
   {
     question: 'What types of cards can I pull?',
     answer: 'Each repack tier includes a description of what you might find. You can pull anything from star rookies and numbered parallels to full-art Pokémon, vintage holos, sealed promos, and even graded slabs.',
-  },
-  {
-    question: 'How do I know when my break will happen?',
-    answer: "We post a break schedule every week. Once you order, your name is added to the queue and you'll be called out during the live. You can also check your order number and follow along on stream.",
   },
   {
     question: 'What if I miss the live stream?',
@@ -37,10 +46,6 @@ const faqData = [
   {
     question: 'When will I receive my cards?',
     answer: "Shipping typically happens within 1–3 business days after your break. You'll get a tracking number as soon as it's on the way. We make sure everything is packed safely and securely.",
-  },
-  {
-    question: 'Can I get a refund?',
-    answer: 'Due to the randomized nature of repacks and the fact that all packs are opened live, all sales are final once your break has been completed. If there\'s ever an issue with your order reach out to us and we\'ll make it right. We stand behind every break and take customer satisfaction seriously.',
   },
 ];
 
